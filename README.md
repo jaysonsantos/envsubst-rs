@@ -29,6 +29,21 @@ Variable names are parsed as alphabetic Unicode characters plus underscores (`_`
 - Shell-style expansions such as `${NAME:-default}` are not supported.
 - No escaping mechanism is currently implemented for literal delimiters.
 
+## Differences from GNU `envsubst`
+
+`envsubst-rs` intentionally follows the common `$VAR` / `${VAR}` replacement model, but it is not a drop-in clone of GNU `envsubst` from `gettext`.
+
+| Area | GNU `envsubst` | `envsubst-rs` |
+| --- | --- | --- |
+| Input/output files | Reads stdin and writes stdout; shell redirection is used for files. | Adds `--input` / `-i` and `--output` / `-o` flags while still falling back to stdin/stdout. |
+| Missing variables | Replaces unset variables with an empty string. | Replaces unset variables with an empty string by default, or fails with `--fail` / `-f`. |
+| Variable filtering | Optional `SHELL-FORMAT` limits which variables are substituted. | No `SHELL-FORMAT` filter; every parsed variable is substituted. |
+| Listing variables | `--variables` prints variables found in `SHELL-FORMAT`. | No variable-listing mode. |
+| Custom delimiter | `$` is fixed. | `--delimiter` / `-d` can use another single-character prefix, such as `@VAR` or `@{VAR}`. |
+| Variable names | Shell-style names: letters, digits, and underscores, with digits allowed after the first character. | Alphabetic Unicode characters and underscores only; digits are not currently part of variable names. |
+| Braced expressions | `${VAR}` is supported; shell parameter expansions such as `${VAR:-default}` are left unchanged. | `${VAR}` is supported; unsupported content inside braces, including `${VAR:-default}`, is treated as a parse error. |
+| Library use | Command-line tool only. | Exposes `envsubst::Parser` for Rust code that wants to substitute from any `BufRead` to any `Write`. |
+
 ## Build and test
 
 This repository is a Cargo project using Rust 2018.
