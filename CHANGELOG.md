@@ -1,7 +1,11 @@
-## Unreleased
+<a name="v0.3.0"></a>
+## v0.3.0 (2026-07-22)
 
-* Add an AMD64/ARM64 Distroless container image with a statically linked, size-optimized binary.
-* Publish release container images to GitHub Container Registry.
+
+#### Features
+
+*   Publish an AMD64/ARM64 Distroless container image with a statically linked, size-optimized binary ([16d3da3](https://github.com/jaysonsantos/envsubst-rs/commit/16d3da3a035446ec41e79b3bcac2c6250db08849))
+
 
 <a name="v0.2.0"></a>
 ## v0.2.0 (2020-09-11)
@@ -20,5 +24,4 @@
 #### Features
 
 *   Initial version ([f3093314](https://github.com/devsbb/envsubst-rs/commit/f30933149faf1381ac37e4f896a31bd32ee888c3))
-
 
