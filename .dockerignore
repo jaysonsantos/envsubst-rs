@@ -1,0 +1,5 @@
+.git
+.github
+target
+gh-release
+*.tar.gz

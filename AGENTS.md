@@ -27,4 +27,4 @@ History uses short, imperative subjects with Conventional Commit-style prefixes 
 
 ## Agent Workflow
 
-Before editing, run `git fetch origin --prune` and ensure the working branch includes the remote default branch, currently `origin/master`. Preserve unrelated local changes and keep generated `target/` artifacts out of commits.
+Before editing, run `git fetch origin --prune` and ensure the working branch includes the remote default branch, currently `origin/main`. Preserve unrelated local changes and keep generated `target/` artifacts out of commits.

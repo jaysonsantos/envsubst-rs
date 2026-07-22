@@ -59,6 +59,24 @@ To install the command from a local checkout:
 cargo install --path .
 ```
 
+### Container image
+
+Release tags publish a multi-platform image for Linux on AMD64 and ARM64. The final image runs as a non-root user on Distroless and contains a statically linked, size-optimized binary.
+
+```sh
+printf 'Hello $NAME\n' | container run --rm -i \
+  -e NAME=Jayson ghcr.io/jaysonsantos/envsubst-rs:latest
+```
+
+Build the image locally with Apple's `container` CLI:
+
+```sh
+container build \
+  --platform linux/amd64 \
+  --platform linux/arm64 \
+  -t envsubst-rs:local .
+```
+
 ## CLI usage
 
 Render from stdin to stdout:

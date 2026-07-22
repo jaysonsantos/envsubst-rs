@@ -1,3 +1,8 @@
+## Unreleased
+
+* Add an AMD64/ARM64 Distroless container image with a statically linked, size-optimized binary.
+* Publish release container images to GitHub Container Registry.
+
 <a name="v0.2.0"></a>
 ## v0.2.0 (2020-09-11)
 
@@ -15,6 +20,5 @@
 #### Features
 
 *   Initial version ([f3093314](https://github.com/devsbb/envsubst-rs/commit/f30933149faf1381ac37e4f896a31bd32ee888c3))
-
 
 
